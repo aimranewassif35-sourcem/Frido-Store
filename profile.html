@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Profile - Frido Store</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+/* Header */
+h1 {
+    text-align: center;
+    background: #2CB1A0;
+    color: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Card profile */
+.profile-card {
+    max-width: 400px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+.profile-card h2 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.profile-card p {
+    font-size: 16px;
+    margin: 5px 0;
+    color: #555;
+}
+
+button {
+    background: #57DEBC;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 20px;
+    cursor: pointer;
+    margin: 10px 5px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+</style>
+</head>
+<body>
+
+<h1>Frido Store - Profil</h1>
+
+<div class="profile-card" id="profileCard">
+    <h2 id="userName">Utilisateur</h2>
+    <p><strong>Email:</strong> <span id="userEmail">-</span></p>
+    <p><strong>Produits dans le panier:</strong> <span id="cartCount">0</span></p>
+    <button onclick="changePassword()">🔑 Modifier mot de passe</button>
+    <button onclick="logout()">🚪 Déconnexion</button>
+</div>
+
+<script>
+// Récupérer données utilisateur
+let user = JSON.parse(localStorage.getItem("logged"));
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+
+function displayProfile() {
+    if(user) {
+        document.getElementById("userName").innerText = user.user;
+        document.getElementById("userEmail").innerText = user.email || "-";
+    } else {
+        alert("Vous n'êtes pas connecté !");
+        window.location = "Site 1.html"; // redirection vers login
+    }
+    document.getElementById("cartCount").innerText = panier.length;
+}
+
+function changePassword() {
+    let newPass = prompt("Entrez le nouveau mot de passe:");
+    if(newPass) {
+        user.pass = newPass;
+        localStorage.setItem("logged", JSON.stringify(user));
+        alert("Mot de passe mis à jour !");
+    }
+}
+
+function logout() {
+    localStorage.removeItem("logged");
+    alert("Déconnecté !");
+    window.location = "Site 1.html";
+}
+
+// Initialiser
+displayProfile();
+</script>
+
+</body>
+</html>

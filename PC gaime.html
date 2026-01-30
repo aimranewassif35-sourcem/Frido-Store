@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>PC Gaime - Frido Store</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin: 10px 0;
+}
+
+del {
+    color: red;
+    margin-left: 10px;
+}
+
+p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #57DEBC;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+#panierBtn {
+    float: right;
+    margin-bottom: 20px;
+    background: #2CB1A0;
+}
+
+a {
+    text-decoration: none;
+    color: #2CB1A0;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clearfix">
+    <a href="Site 1.html"><button>⬅ Retour</button></a>
+    <a href="panier.html"><button id="panierBtn">🛒 Panier (0)</button></a>
+</div>
+
+<h1>PC Gaime</h1>
+
+<!-- Produit 1 -->
+<div class="container">
+    <h2>PC gaime i7 1tera</h2>
+    <a href="https://PC gaimer.com" target="_blank">
+        <img src="PC gaimer.jpeg" alt="PC gaime i7 1tera">
+    </a>
+    <h3>3000 DH <del>5000 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="PC gaime i7 1tera" data-price="3000">Ajouter au panier</button>
+</div>
+
+<!-- Produit 2 -->
+<div class="container">
+    <h2>PC gaime + clavie</h2>
+    <a href="https://PC gaime + clavie.com" target="_blank">
+        <img src="PC gaime + clavie.jpeg" alt="PC gaime + clavie">
+    </a>
+    <h3>6000 DH <del>6500 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="PC gaime + clavie" data-price="6000">Ajouter au panier</button>
+</div>
+
+<!-- Produit 3 -->
+<div class="container">
+    <h2>PC gaime RYZEN 5</h2>
+    <a href="https://PC gaime RYZEN 5.com" target="_blank">
+        <img src="PC gaime RYZEN 5.jpeg" alt="PC gaime RYZEN 5">
+    </a>
+    <h3>7500 DH <del>8200 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="PC gaime RYZEN 5" data-price="7500">Ajouter au panier</button>
+</div>
+
+<!-- Produit 4 -->
+<div class="container">
+    <h2>PC gaime Intel i7</h2>
+    <a href="https://حاسوب ألعاب مع Intel i7.com" target="_blank">
+        <img src="حاسوب ألعاب مع Intel i7.jpeg" alt="PC gaime Intel i7">
+    </a>
+    <h3>4000 DH <del>4500 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="PC gaime Intel i7" data-price="4000">Ajouter au panier</button>
+</div>
+
+<!-- Produit 5 -->
+<div class="container">
+    <h2>PC gaime AMD Ryzen</h2>
+    <a href="https://حاسوب ألعاب مع AMD Ryzen.com" target="_blank">
+        <img src="حاسوب ألعاب مع AMD Ryzen.jpeg" alt="PC gaime AMD Ryzen">
+    </a>
+    <h3>5000 DH</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="PC gaime AMD Ryzen" data-price="5000">Ajouter au panier</button>
+</div>
+
+<script>
+// 🔹 Panier global partagé avec Site 1
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+const panierBtn = document.getElementById("panierBtn");
+
+// Fonction pour mettre à jour Panier button
+function updatePanier() {
+    panierBtn.innerText = "🛒 Panier (" + panier.length + ")";
+    localStorage.setItem("panier", JSON.stringify(panier));
+}
+
+// Ajouter au panier pour chaque produit
+const buttons = document.querySelectorAll(".add");
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        let produit = {
+            name: btn.dataset.name,
+            price: parseFloat(btn.dataset.price)
+        };
+        panier.push(produit);
+        updatePanier();
+
+        btn.innerText = "✔ Ajouté";
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerText = "Ajouter au panier";
+            btn.disabled = false;
+        }, 1000);
+    });
+});
+
+// Initialiser affichage Panier
+updatePanier();
+</script>
+
+</body>
+</html>

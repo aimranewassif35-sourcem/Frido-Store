@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Checkout</title>
+<style>
+body{font-family:'Segoe UI',Arial;background:#764ba2;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+.box{background:#fff;padding:20px;border-radius:15px;width:100%;max-width:420px;box-shadow:0 15px 40px rgba(0,0,0,.2);}
+h2{text-align:center;margin-bottom:15px;}
+input{width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #ccc;}
+button{width:100%;padding:10px;border:none;border-radius:10px;margin-top:10px;font-size:15px;cursor:pointer;background:#28a745;color:white;transition:0.3s;}
+button:hover{opacity:0.9;}
+</style>
+</head>
+<body>
+<div class="box">
+  <h2>💳 Checkout</h2>
+  <input type="text" id="name" placeholder="Nom complet">
+  <input type="email" id="email" placeholder="Email">
+  <input type="text" id="card" placeholder="Numéro de carte (test)">
+  <input type="text" id="expiry" placeholder="MM/AA">
+  <input type="text" id="cvv" placeholder="CVV">
+  <button onclick="confirmPurchase()">Confirmer l'achat</button>
+</div>
+
+<script>
+function confirmPurchase(){
+  const name=document.getElementById("name").value;
+  const email=document.getElementById("email").value;
+  const card=document.getElementById("card").value;
+  const expiry=document.getElementById("expiry").value;
+  const cvv=document.getElementById("cvv").value;
+  if(name && email && card && expiry && cvv){
+    localStorage.setItem("panier","[]"); // تصفير panier بعد الدفع
+    window.location.href="confirmation.html";
+  } else {
+    alert("Remplissez tous les champs !");
+  }
+}
+</script>
+</body>
+</html>

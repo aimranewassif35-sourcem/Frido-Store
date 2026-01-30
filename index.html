@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Frido Store</title>
+<style>
+body { font-family: Arial, sans-serif; background:#f4f4f4; margin:0; padding:20px; }
+h1 { text-align:center; background:#2CB1A0; color:white; padding:15px; border-radius:8px; margin-bottom:20px; }
+
+button { background:#57DEBC; color:white; border:none; border-radius:6px; padding:8px 12px; cursor:pointer; transition:0.3s; }
+button:hover { transform:scale(1.05); opacity:0.9; }
+#panierBtn { float:right; font-weight:bold; margin-left:5px; }
+
+input[type="search"] { padding:8px; width:200px; border-radius:6px; border:1px solid #333; margin-bottom:15px; }
+
+.products { display:flex; flex-wrap:wrap; justify-content:center; gap:15px; }
+.card { width:180px; background:white; border-radius:10px; padding:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.2); transition:0.3s; }
+.card:hover { transform:translateY(-5px); }
+.card img { width:100%; border-radius:6px; margin-bottom:10px; }
+
+details summary { cursor:pointer; font-weight:bold; font-size:16px; padding:10px; border-radius:6px; background:linear-gradient(90deg,#57DEBC,#2CB1A0); color:white; box-shadow:0 3px 6px rgba(0,0,0,0.2); }
+.liste { padding:10px; background:#f0f0f0; border-radius:6px; margin-top:5px; }
+.liste-item { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid #ccc; }
+.liste-item img { width:40px; height:40px; border-radius:6px; object-fit:cover; border:1px solid #aaa; }
+.liste-item a { text-decoration:none; color:#333; font-weight:500; }
+.liste-item a:hover { color:#57DEBC; }
+
+.modal { display:none; position:fixed; top:0; left:0; right:0; bottom:0; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:1000; }
+.modal-content { background:white; padding:20px; border-radius:10px; width:300px; text-align:center; }
+.modal-content input { width:90%; padding:8px; margin:8px 0; border-radius:6px; border:1px solid #333; }
+
+@media (max-width:600px) { .card { width:90%; margin:auto; } }
+</style>
+</head>
+<body>
+
+<h1>Frido Store</h1>
+
+<div style="margin-bottom:15px;">
+    <button onclick="openLogin()">Se connecter</button>
+    <button onclick="openSignUp()">Créer un compte</button>
+    <a href="panier.html"><button id="panierBtn">🛒 Panier (0)</button></a>
+    <a href="profile.html"><button>👤 Profil</button></a>
+</div>
+
+<input type="search" id="searchInput" placeholder="Rechercher un produit...">
+
+<details>
+<summary>📋 Liste des produits</summary>
+<div class="liste">
+  <div class="liste-item"><img src="PC gaime1.jpg"><a href="PC gaime.html">💻 PC Gaime</a></div>
+  <div class="liste-item"><img src="laptope hp.jpg"><a href="laptope hp.html">🖥️ Laptopes</a></div>
+  <div class="liste-item"><img src="s'ecouteurs.jpeg"><a href="S'ecouteur.html">🎧 Écouteurs</a></div>
+  <div class="liste-item"><img src="phone.jpeg"><a href="Phone X.html">📱 Phone</a></div>
+</div>
+</details>
+
+<div class="products">
+  <div class="card">
+    <img src="PC gaimer.jpeg" alt="PC gaime i7">
+    <h3>PC gaime i7</h3>
+    <h3>3000 DH <del style="color:red;">5000 DH</del></h3>
+    <button class="add" data-name="PC gamer i7" data-price="3000">Ajouter au panier</button>
+  </div>
+  <div class="card">
+    <img src="laptope hp.jpg" alt="Laptop HP">
+    <h3>Laptop HP</h3>
+    <h3>3000 DH <del style="color:red;">3500 DH</del></h3>
+    <button class="add" data-name="Laptop HP" data-price="3000">Ajouter au panier</button>
+  </div>
+  <div class="card">
+    <img src="iphone 13.jpeg" alt="iPhone 13">
+    <h3>iPhone 13</h3>
+    <h3>2000 DH</h3>
+    <button class="add" data-name="iPhone 13" data-price="2000">Ajouter au panier</button>
+  </div>
+  <div class="card">
+    <img src="s'ecouteurs.jpeg" alt="Écouteurs">
+    <h3>S'écouteurs</h3>
+    <h3>300 DH <del style="color:red;">500 DH</del></h3>
+    <button class="add" data-name="S'écouteurs" data-price="300">Ajouter au panier</button>
+  </div>
+</div>
+
+<!-- Login Modal -->
+<div class="modal" id="loginModal">
+  <div class="modal-content">
+    <h2>Se connecter</h2>
+    <input id="loginUser" placeholder="Nom d'utilisateur"><br>
+    <input id="loginPass" type="password" placeholder="Mot de passe"><br>
+    <button onclick="login()">Connexion</button>
+    <button onclick="closeModal('loginModal')">Annuler</button>
+  </div>
+</div>
+
+<!-- Sign Up Modal -->
+<div class="modal" id="signUpModal">
+  <div class="modal-content">
+    <h2>Créer un compte</h2>
+    <input id="signUser" placeholder="Nom d'utilisateur"><br>
+    <input id="signPass" type="password" placeholder="Mot de passe"><br>
+    <button onclick="signUp()">Créer</button>
+    <button onclick="closeModal('signUpModal')">Annuler</button>
+  </div>
+</div>
+
+<script>
+// =============== PANIER ===============
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+let buttons = document.querySelectorAll(".add");
+let panierBtn = document.getElementById("panierBtn");
+let searchInput = document.getElementById("searchInput");
+let products = document.querySelectorAll(".card");
+
+function updatePanier() {
+    panierBtn.innerText = "🛒 Panier (" + panier.length + ")";
+    localStorage.setItem("panier", JSON.stringify(panier));
+}
+
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        panier.push({name: btn.dataset.name, price: parseFloat(btn.dataset.price)});
+        updatePanier();
+        btn.innerText = "✔ Ajouté";
+        btn.disabled = true;
+        setTimeout(() => { btn.innerText = "Ajouter au panier"; btn.disabled = false; }, 1000);
+    });
+});
+
+// =============== RECHERCHE ===============
+searchInput.addEventListener("keyup", () => {
+    let value = searchInput.value.toLowerCase();
+    products.forEach(card => {
+        let text = card.innerText.toLowerCase();
+        card.style.display = text.includes(value) ? "block" : "none";
+    });
+});
+
+// =============== LOGIN / SIGNUP ===============
+function openLogin(){ document.getElementById("loginModal").style.display="flex"; }
+function openSignUp(){ document.getElementById("signUpModal").style.display="flex"; }
+function closeModal(id){ document.getElementById(id).style.display="none"; }
+
+function login() {
+    const user = document.getElementById("loginUser").value;
+    const pass = document.getElementById("loginPass").value;
+    if(user && pass){ localStorage.setItem("logged", JSON.stringify({user, pass})); alert("Connexion réussie !"); closeModal('loginModal'); } 
+    else alert("Remplir tous les champs");
+}
+
+function signUp() {
+    const user = document.getElementById("signUser").value;
+    const pass = document.getElementById("signPass").value;
+    if(user && pass){ localStorage.setItem("logged", JSON.stringify({user, pass})); alert("Compte créé !"); closeModal('signUpModal'); }
+    else alert("Remplir tous les champs");
+}
+
+updatePanier();
+</script>
+
+</body>
+</html>

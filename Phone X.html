@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Produits - Frido Store</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin: 10px 0;
+}
+
+del {
+    color: red;
+    margin-left: 10px;
+}
+
+p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #57DEBC;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+#panierBtn {
+    float: right;
+    margin-bottom: 20px;
+    background: #2CB1A0;
+}
+
+a {
+    text-decoration: none;
+    color: #2CB1A0;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clearfix">
+    <a href="Site 1.html"><button>⬅ Retour</button></a>
+    <a href="panier.html"><button id="panierBtn">🛒 Panier (0)</button></a>
+</div>
+
+<h1>Nos Produits</h1>
+
+<div class="container">
+    <h2>Redmi 13C</h2>
+    <a href="https://phone.com" target="_blank">
+        <img src="redmi 13C.jpeg" alt="Redmi 13C">
+    </a>
+    <h3>1499 DH <del>1999 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="Redmi 13C" data-price="1499">Ajouter au panier</button>
+</div>
+
+<div class="container">
+    <h2>iPhone 13</h2>
+    <a href="https://iphone13.com" target="_blank">
+        <img src="iphone 13.jpeg" alt="iPhone 13">
+    </a>
+    <h3>2000 DH <del>2200 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="iPhone 13" data-price="2000">Ajouter au panier</button>
+</div>
+
+<div class="container">
+    <h2>Samsung S22 Ultra</h2>
+    <a href="https://phone.com" target="_blank">
+        <img src="phone.jpeg" alt="Samsung S22 Ultra">
+    </a>
+    <h3>5000 DH</h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="Samsung S22 Ultra" data-price="5000">Ajouter au panier</button>
+</div>
+
+<div class="container">
+    <h2>Google Pixel 6</h2>
+    <a href="https://googlepixel.com" target="_blank">
+        <img src="Google Pixel.jpeg" alt="Google Pixel 6">
+    </a>
+    <h3>999 DH <del>1200 DH</del></h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+    <button class="add" data-name="Google Pixel 6" data-price="999">Ajouter au panier</button>
+</div>
+
+<script>
+// 🔹 Panier global partagé avec Site 1
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+const panierBtn = document.getElementById("panierBtn");
+
+// Fonction pour mettre à jour Panier button
+function updatePanier() {
+    panierBtn.innerText = "🛒 Panier (" + panier.length + ")";
+    localStorage.setItem("panier", JSON.stringify(panier));
+}
+
+// Ajouter au panier pour chaque produit
+const buttons = document.querySelectorAll(".add");
+buttons.forEach(btn => {
+    btn.addEventListener("click", () => {
+        let produit = {
+            name: btn.dataset.name,
+            price: parseFloat(btn.dataset.price)
+        };
+        panier.push(produit);
+        updatePanier();
+
+        btn.innerText = "✔ Ajouté";
+        btn.disabled = true;
+        setTimeout(() => {
+            btn.innerText = "Ajouter au panier";
+            btn.disabled = false;
+        }, 1000);
+    });
+});
+
+// Initialiser affichage Panier
+updatePanier();
+</script>
+
+</body>
+</html>

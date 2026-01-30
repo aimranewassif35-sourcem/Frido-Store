@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Créer un compte</title>
+
+<style>
+  body{
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#2563eb,#1e40af);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#333;
+}
+
+.form{
+  background:white;
+  padding:25px;
+  width:320px;
+  border-radius:12px;
+  box-shadow:0 15px 30px rgba(0,0,0,0.3);
+  animation: pop 0.6s ease;
+}
+
+@keyframes pop{
+  from{transform:scale(0.8); opacity:0;}
+  to{transform:scale(1); opacity:1;}
+}
+
+h2{
+  text-align:center;
+  margin-bottom:15px;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin:6px 0;
+  border-radius:8px;
+  border:1px solid #ccc;
+}
+
+input:focus{
+  outline:none;
+  border-color:#2563eb;
+}
+
+button{
+  width:100%;
+  padding:10px;
+  background:#2563eb;
+  color:white;
+  border:none;
+  border-radius:8px;
+  font-size:16px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#1e40af;
+  transform:scale(1.05);
+}
+
+p{
+  text-align:center;
+  margin-top:10px;
+}
+
+a{
+  color:#2563eb;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="form">
+  <h2>إنشاء حساب</h2>
+
+  <input id="name" placeholder="الاسم">
+  <input id="email" placeholder="الإيميل">
+  <input id="password" type="password" placeholder="كلمة السر">
+
+  <button onclick="register()">تسجيل</button>
+
+  <p>
+    عندك حساب؟
+    <a href="login.html">تسجيل الدخول</a>
+  </p>
+</div>
+
+
+<script>
+function register(){
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value;
+
+  if(name === "" || email === "" || password === ""){
+    alert("⚠️ عمر جميع الخانات");
+    return;
+  }
+
+  // تحقق من الإيميل
+  if(!email.includes("@")){
+    alert("❌ إيميل غير صحيح");
+    return;
+  }
+
+  // تحقق من قوة كلمة السر
+  if(password.length < 6){
+    alert("❌ كلمة السر خاصها تكون على الأقل 6 حروف");
+    return;
+  }
+
+  // منع تكرار الحساب
+  let existing = JSON.parse(localStorage.getItem("user"));
+  if(existing && existing.email === email){
+    alert("❌ هاد الإيميل مسجل من قبل");
+    return;
+  }
+
+  let user = {
+    name,
+    email,
+    password
+  };
+
+  localStorage.setItem("user", JSON.stringify(user));
+  alert("✅ تم إنشاء الحساب بنجاح");
+  window.location = "login.html";
+}
+
+</script>
+
+</body>
+</html>

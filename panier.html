@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Panier</title>
+<style>
+body{font-family:'Segoe UI',Arial;background:#667eea;display:flex;justify-content:center;align-items:center;height:100vh;margin:0;}
+.box{background:#fff;padding:20px;border-radius:15px;width:100%;max-width:420px;box-shadow:0 15px 40px rgba(0,0,0,.2);}
+h2{text-align:center;margin-bottom:15px;}
+.item{display:flex;justify-content:space-between;align-items:center;background:#f7f7f7;padding:10px;border-radius:10px;margin:10px 0;}
+button{width:100%;padding:10px;border:none;border-radius:10px;margin-top:10px;font-size:15px;cursor:pointer;transition:0.3s;}
+button:hover:not(:disabled){opacity:0.9;}
+button:disabled{opacity:0.5;cursor:not-allowed;}
+.clear{background:#999;color:white;}
+.order{background:#28a745;color:white;}
+.total{text-align:center;font-size:18px;margin:15px 0;}
+.empty-msg{text-align:center;color:red;margin-top:10px;font-weight:bold;}
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>🛒 Mon Panier</h2>
+  <div id="list"></div>
+  <p class="total" id="total"></p>
+  <p class="empty-msg" id="emptyMsg"></p>
+  <button class="clear" onclick="clearPanier()">🗑️ Vider le panier</button>
+  <button class="order" onclick="goCheckout()">💳 Commander</button>
+</div>
+
+<script>
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+let list = document.getElementById("list");
+let totalEl = document.getElementById("total");
+let orderBtn = document.querySelector(".order");
+let clearBtn = document.querySelector(".clear");
+let emptyMsg = document.getElementById("emptyMsg");
+
+function render(){
+  list.innerHTML = "";
+  emptyMsg.innerText = "";
+  let total = 0;
+  if(panier.length===0){
+    list.innerHTML="<p style='text-align:center'>🛒 Panier فارغ</p>";
+    totalEl.innerText="";
+    orderBtn.disabled=true;
+    clearBtn.disabled=true;
+    emptyMsg.innerText="Ajoutez un produit pour continuer.";
+    return;
+  }
+  orderBtn.disabled=false;
+  clearBtn.disabled=false;
+  panier.forEach((p,i)=>{
+    let sub=p.price*(p.qty||1);
+    total+=sub;
+    let div=document.createElement("div");
+    div.className="item";
+    div.innerHTML=`<span>${p.name} (x${p.qty||1})</span><span>${sub} DH</span><button onclick="removeItem(${i})">❌</button>`;
+    list.appendChild(div);
+  });
+  totalEl.innerText="Total : "+total+" DH";
+}
+
+function removeItem(i){ panier.splice(i,1); save(); }
+function clearPanier(){ if(confirm("باغي تمسح panier كامل؟")){ panier=[]; save(); } }
+function goCheckout(){ if(panier.length>0){ localStorage.setItem("panier",JSON.stringify(panier)); window.location.href="checkout.html"; } }
+function save(){ localStorage.setItem("panier",JSON.stringify(panier)); render(); }
+render();
+</script>
+
+</body>
+</html>

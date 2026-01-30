@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Laptop HP - Frido Store</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f7f7f7;
+    margin: 0;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.container {
+    max-width: 500px;
+    margin: auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+img {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    margin: 10px 0;
+}
+
+del {
+    color: red;
+    margin-left: 10px;
+}
+
+p {
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 15px;
+}
+
+button {
+    background: #57DEBC;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+    opacity: 0.9;
+}
+
+#panierBtn {
+    float: right;
+    margin-bottom: 20px;
+    background: #2CB1A0;
+}
+
+a {
+    text-decoration: none;
+    color: #2CB1A0;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.clearfix::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+</style>
+</head>
+
+<body>
+
+<div class="clearfix">
+    <a href="Site 1.html"><button>⬅ Retour</button></a>
+    <a href="panier.html"><button id="panierBtn">🛒 Panier (0)</button></a>
+</div>
+
+<div class="container">
+    <h1>Laptop HP</h1>
+    <a href="https://laptope hp.com" target="_blank">
+        <img src="laptope hp.jpg" alt="Laptop HP">
+    </a>
+    <h3>Laptop HP</h3>
+    <h3>
+        2500 DH
+        <del>3000 DH</del>
+    </h3>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+    <button id="addBtn" data-name="Laptop HP" data-price="2500">Ajouter au panier</button>
+    <br><br>
+    <a target="_blank" href="https://laptope hp.com">Frido Store</a>
+</div>
+
+<script>
+// 🔹 Récupérer panier global (comme Site 1)
+let panier = JSON.parse(localStorage.getItem("panier")) || [];
+
+const addBtn = document.getElementById("addBtn");
+const panierBtn = document.getElementById("panierBtn");
+
+// Fonction pour mettre à jour bouton Panier
+function updatePanier() {
+    panierBtn.innerText = "🛒 Panier (" + panier.length + ")";
+    // Sauvegarder panier dans localStorage global (Site 1)
+    localStorage.setItem("panier", JSON.stringify(panier));
+}
+
+// Ajouter produit au panier
+addBtn.addEventListener("click", () => {
+    let produit = {
+        name: addBtn.dataset.name,
+        price: parseFloat(addBtn.dataset.price)
+    };
+    panier.push(produit);
+    updatePanier();
+
+    // Animation bouton
+    addBtn.innerText = "✔ Ajouté";
+    addBtn.disabled = true;
+    setTimeout(() => {
+        addBtn.innerText = "Ajouter au panier";
+        addBtn.disabled = false;
+    }, 1000);
+});
+
+// Initialiser affichage du Panier
+updatePanier();
+</script>
+
+</body>
+</html>
